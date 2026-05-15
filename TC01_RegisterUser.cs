@@ -26,7 +26,6 @@ public class TC01_RegisterUser : PageTest
         await Page.FillAsync("input[data-qa='signup-email']", email);
         await Page.ClickAsync("button[data-qa='signup-button']");
 
-        // Așteaptă să ajungă pe pagina de signup
         await Page.WaitForURLAsync("**/signup**");
         await Page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.DOMContentLoaded);
 
@@ -45,7 +44,6 @@ public class TC01_RegisterUser : PageTest
         await Page.FillAsync("input[data-qa='mobile_number']", "5551234567");
         await Page.ClickAsync("button[data-qa='create-account']");
 
-        // Așteaptă pagina de confirmare
         await Page.WaitForURLAsync("**/account_created**");
         await Expect(Page.Locator("h2[data-qa='account-created']")).ToBeVisibleAsync();
 
